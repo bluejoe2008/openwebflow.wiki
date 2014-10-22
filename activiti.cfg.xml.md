@@ -1,13 +1,6 @@
 activiti.cfg.xml的配置与Activiti要求的那个配置文件有点相似，但可以多一些内容，如下是个例子：
 
 
-	<!-- 自定义的用户管理 -->
-	<bean id="myUserManager" class="demo.identity.MyUserManager" />
-	<bean id="transactionManager"
-		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
-		<property name="dataSource" ref="dataSource"></property>
-	</bean>
-
 	<!-- 配置对象 -->
 	<bean id="processEngineConfiguration" class="org.openwebflow.ProcessEngineConfigurationEx">
 		<property name="dataSource" ref="dataSource" />
@@ -19,10 +12,10 @@ activiti.cfg.xml的配置与Activiti要求的那个配置文件有点相似，�
 		<property name="deploymentResources" value="./WEB-INF/models/*.bpmn" />
 		<property name="deploymentMode" value="single-resource" />
 		
-		<!-- 自定义用户组关联 -->
+		<!-- 自定义用户组成员关系 -->
 		<property name="customMembershipManager" ref="myUserManager" />
 
-		<!-- 自定义权限管理 -->
+		<!-- 自定义活动权限管理 -->
 		<property name="activityPermissionServiceConfiguration">
 			<bean
 				class="org.openwebflow.permission.ActivityPermissionServiceConfiguration">
@@ -56,6 +49,6 @@ activiti.cfg.xml的配置与Activiti要求的那个配置文件有点相似，�
 	<tx:annotation-driven transaction-manager="transactionManager" />
 
 其中：
-* processEngineConfiguration：增强型的配置对象；
+* processEngineConfiguration：增强型的配置对象，可以设置自定义用户组成员关系管理策略、自定义活动权限管理策略等；
 * processEngine：工作流引擎对象；
 * processEngineTool：工作流引擎的工具对象；
