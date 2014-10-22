@@ -1,6 +1,3 @@
-How to start
-===========
-
 OpenWebFlow可以使用到任何java程序中，当然你需要准备一个Spring IoC的配置文件，一般这个配置文件命名为activiti-cfg-xml，如下是一段配置的例子：
 
 	<bean id="processEngineConfiguration" class="org.activiti.spring.SpringProcessEngineConfiguration">
