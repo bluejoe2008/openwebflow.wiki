@@ -51,4 +51,4 @@ activiti.cfg.xml的配置与Activiti要求的那个配置文件有点相似，�
 其中：
 * processEngineConfiguration：增强型的配置对象，可以设置[自定义用户组成员关系管理策略](Custom-User-Group-Membership-Manager)、[自定义活动权限管理策略](Activity-Permission-Management)等；
 * processEngine：工作流引擎对象；
-* processEngineTool：工作流引擎的工具对象；
+* processEngineTool：工作流引擎的工具对象，ProcessEngineTool是通往Activiti工作流引擎的最佳通道；
