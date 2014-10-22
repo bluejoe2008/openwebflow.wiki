@@ -1,6 +1,9 @@
 OpenWebFlow可以使用到任何java程序中，当然你需要准备一个Spring IoC的配置文件，一般这个配置文件命名为activiti-cfg-xml，如下是一段配置的例子：
 
-	<bean id="processEngineConfiguration" class="org.activiti.spring.SpringProcessEngineConfiguration">
+	<!-- 自定义的用户管理 -->
+	<bean id="myUserManager" class="org.openwebflow.identity.MyUserManager" />
+
+	<bean id="processEngineConfiguration" class="org.openwebflow.ProcessEngineConfiguration">
 		<property name="dataSource" ref="dataSource" />
 		<property name="transactionManager" ref="transactionManager" />
 		<property name="databaseSchemaUpdate" value="true" />
@@ -12,21 +15,14 @@ OpenWebFlow可以使用到任何java程序中，当然你需要准备一个Sprin
 		<property name="mailServerDefaultFrom" value="bluejoe@cnic.cn" />
 		<property name="mailServerUsername" value="sdb-support@cnic.cn" />
 		<property name="mailServerPassword" value="sdb-support@cnic.cn" />
-
-		<property name="customFormTypes">
-			<list>
-				<bean class="org.openwebflow.UserFormType" />
-			</list>
-		</property>
 		
 		<!-- 自动部署 -->
 		<property name="deploymentResources" value="./WEB-INF/models/*.bpmn" />
 		<property name="deploymentMode" value="single-resource" />
-	</bean>
+		
+		<!-- 自定义用户组关联 -->
+		<property name="customMembershipManager" ref="myUserManager" />
 
-	<bean id="transactionManager"
-		class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
-		<property name="dataSource" ref="dataSource"></property>
 	</bean>
 
 	<bean class="org.activiti.spring.ProcessEngineFactoryBean">
@@ -65,4 +61,6 @@ OpenWebFlow可以使用到任何java程序中，当然你需要准备一个Sprin
 	<tx:annotation-driven transaction-manager="transactionManager" />
 	
 	
-注意前面的processEngineConfiguration配置，其实是activiti的配置要求。processEngineTool则是OpenWebFlow的唯一配置，它也是连接到activiti工作流引擎的一把钥匙。
+注意前面的processEngineConfiguration配置，是Activiti提供的配置对象的派生类。
+
+processEngineTool是连接到activiti工作流引擎的一把钥匙。
