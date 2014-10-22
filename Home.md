@@ -4,4 +4,4 @@
 
 [客户代码中的Controller怎么写？](https://github.com/bluejoe2008/openwebflow/wiki/Custom-Controller)
 
-[事件机制](https://github.com/bluejoe2008/openwebflow/wiki/Events)
+[OpenWebFlow的事件机制](https://github.com/bluejoe2008/openwebflow/wiki/Events)
