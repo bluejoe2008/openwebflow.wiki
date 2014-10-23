@@ -44,4 +44,4 @@ activiti.cfg.xml的配置与Activiti要求的那个配置文件有点相似，�
 * processEngine：工作流引擎对象；
 * processEngineTool：工作流引擎的工具对象，ProcessEngineTool是通往Activiti工作流引擎的最佳通道；
 
-更多内容可以参考：https://github.com/bluejoe2008/openwebflow/blob/master/src/test/java/activiti.cfg.xml
+完整的例子可以参考：https://github.com/bluejoe2008/openwebflow/blob/master/src/test/java/activiti.cfg.xml
