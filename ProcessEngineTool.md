@@ -1,7 +1,13 @@
 ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的方法很多：
 
-	interface ProcessEngineTool extends ProcessEngineQueryTool
+	public interface ProcessEngineTool extends ProcessEngineQueryTool, ToolFactory
 	{
+		ProcessEngine getProcessEngine();
+	}
+	
+	public interface ToolFactory
+	{
+	
 		ActivityTool createActivityTool(String processDefId, String activityId);
 	
 		ProcessDefinitionTool createProcessDefinitionTool(String processDefId);
@@ -10,13 +16,13 @@ ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的�
 	
 		TaskTool createTaskTool(String taskId);
 	
-		ActivityPermissionService getActivityPermissionService();
+	}
 	
-		ProcessEngine getProcessEngine();
-	
-		WebFlowConfiguration getWebFlowConfiguration();
-		
+	public interface ProcessEngineQueryTool
+	{
 		long getActiveProcessesCount();
+	
+		long getActiveProcessesCount(String userId);
 	
 		Map<String, Object> getActiveProcessVariables(String processId);
 	
@@ -24,9 +30,11 @@ ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的�
 	
 		long getHistoricProcessesCount();
 	
+		long getHistoricProcessesCount(String userId);
+	
 		Map<String, Object> getHistoricProcessVariables(String processId);
 	
-		List<ProcessDefinition> getProcessDefs();
+		public List<ProcessDefinition> getProcessDefs();
 	
 		long getProcessDefsCount();
 	
@@ -34,18 +42,22 @@ ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的�
 	
 		List<HistoricProcessInstance> listActiveProcessInstances();
 	
+		List<HistoricProcessInstance> listActiveProcessInstances(String userId);
+	
 		List<Task> listAssignedTasks(String userId);
 	
 		List<HistoricActivityInstance> listHistoricActivities(String processId);
 	
 		List<HistoricProcessInstance> listHistoricProcesseInstances();
 	
+		List<HistoricProcessInstance> listHistoricProcesseInstances(String userId);
+	
 		List<Task> listTaskQueue(String userId);
 	}
 	
 很显然，它是个门面，后面也许还会增加更多的方法。
 
-在Spring应用中，任何待扫描的类中增加一句：
+在Spring应用中，在任何待扫描的类中增加一句：
 
 	@Autowired
 	private ProcessEngineTool _processEngineTool;
