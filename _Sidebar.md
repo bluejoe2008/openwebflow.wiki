@@ -1,4 +1,4 @@
-* [如何开始？](How-to-start)
+* [如何开始？](Home)
 * [activiti.cfg.xml配置](activiti.cfg.xml)
 * [activiti.mvc.xml配置](activiti.mvc.xml)
 * [ProcessEngineTool工具类的使用](ProcessEngineTool) 
