@@ -63,5 +63,3 @@ ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的�
 	private ProcessEngineTool _processEngineTool;
 
 就可以实现对ProcessEngineTool对象的引用。
-
-当然在EventContext和ContextToolHolder里面，都可以很便捷的获取到ProcessEngineTool对象。
