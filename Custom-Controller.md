@@ -49,3 +49,5 @@ WebFlowParam具有一些字段，可以指定request参数中对应的参数名�
 		...
 		_processEngineTool.createTaskTool("myTaskId");
 	}
+
+完整代码详见：https://github.com/bluejoe2008/openwebflow/blob/master/src/test/java/demo/mvc/MyExtController.java
