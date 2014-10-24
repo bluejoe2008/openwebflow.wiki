@@ -47,3 +47,5 @@ OpenWebFlow的事件机制是针对Web上下文的，每个事件除了EventId�
 	}
 
 最后注意的是，这种模式是可选项，你可以不用这些固定的流程，可以不用事件机制，别管它，直接写自己的Controller就是了！
+
+完整代码详见：https://github.com/bluejoe2008/openwebflow/blob/master/src/test/java/demo/mvc/MyEventHandler.java
