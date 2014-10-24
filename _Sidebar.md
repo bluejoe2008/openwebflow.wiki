@@ -1,6 +1,7 @@
 * [如何开始？](Home)
 * [activiti.cfg.xml配置](activiti.cfg.xml)
 * [activiti.mvc.xml配置](activiti.mvc.xml)
+* [工具类的使用](Tools) 
 * [ProcessEngineTool工具类的使用](ProcessEngineTool) 
 * [客户代码中的Controller怎么写？](Custom-Controller)
 * [OpenWebFlow的事件机制](Events)
