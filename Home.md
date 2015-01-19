@@ -14,4 +14,4 @@ OpenWebFlow的发布形式是一个正常的jar，可以使用到任何java程�
 		TaskService taskService = processEngine.getTaskService();
 		//会自动跳转到第一个task
 		//management可以访问该task
-		Assert.assertEquals(1, taskService.createTaskQuery().taskCandidateGroup("management").count());
+		int count = taskService.createTaskQuery().taskCandidateGroup("management").count();
