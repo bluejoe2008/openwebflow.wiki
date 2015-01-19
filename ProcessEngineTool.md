@@ -1,65 +1,9 @@
-ProcessEngineTool是通往Activiti工作流引擎的最佳通道，它提供的方法很多：
+ProcessEngineTool提供了一些不能通过ProcessEngine简单实现到的一些方法：
 
-	public interface ProcessEngineTool extends ProcessEngineQueryTool, ToolFactory
-	{
-		ProcessEngine getProcessEngine();
-	}
-	
-	public interface ToolFactory
-	{
-	
-		ActivityTool createActivityTool(String processDefId, String activityId);
-	
-		ProcessDefinitionTool createProcessDefinitionTool(String processDefId);
-	
-		ProcessInstanceTool createProcessInstanceTool(String processInstanceId);
-	
-		TaskTool createTaskTool(String taskId);
-	
-	}
-	
-	public interface ProcessEngineQueryTool
-	{
-		long getActiveProcessesCount();
-	
-		long getActiveProcessesCount(String userId);
-	
-		Map<String, Object> getActiveProcessVariables(String processId);
-	
-		long getAssignedTasksCount(String userId);
-	
-		long getHistoricProcessesCount();
-	
-		long getHistoricProcessesCount(String userId);
-	
-		Map<String, Object> getHistoricProcessVariables(String processId);
-	
-		public List<ProcessDefinition> getProcessDefs();
-	
-		long getProcessDefsCount();
-	
-		long getTaskQueueCount(String userId);
-	
-		List<HistoricProcessInstance> listActiveProcessInstances();
-	
-		List<HistoricProcessInstance> listActiveProcessInstances(String userId);
-	
-		List<Task> listAssignedTasks(String userId);
-	
-		List<HistoricActivityInstance> listHistoricActivities(String processId);
-	
-		List<HistoricProcessInstance> listHistoricProcesseInstances();
-	
-		List<HistoricProcessInstance> listHistoricProcesseInstances(String userId);
-	
-		List<Task> listTaskQueue(String userId);
-	}
-	
-很显然，它是个门面，后面也许还会增加更多的方法。
-
-在Spring应用中，在任何待扫描的类中增加一句：
-
-	@Autowired
-	private ProcessEngineTool _processEngineTool;
-
-就可以实现对ProcessEngineTool对象的引用。
+* createNewModel(java.lang.String name, java.lang.String description) ：创建一个空白的Model对象
+deployModel(java.lang.String modelId) ：部署一个已注册的model
+* getActivity(java.lang.String processDefId, java.lang.String activityId) ：获取指定名字的活动
+* getHistoricProcessVariables(java.lang.String processId) ：获取指定历史流程的变量列表
+* getProcessDefinition(java.lang.String processDefId) ：获取指定ID的流程定义
+* grantPermission(org.activiti.engine.impl.pvm.process.ActivityImpl activity, java.lang.String assigneeExpression, java.lang.String candidateGroupIdExpressions, java.lang.String candidateUserIdExpressions) ：设置指定活动的用户权限，包括钦定用户、候选用户、候选组
+* grantPermission(java.lang.String processDefId, java.lang.String activityId, java.lang.String assigneeExpression, java.lang.String candidateGroupIdExpressions, java.lang.String candidateUserIdExpressions) ：设置指定活动的用户权限，包括钦定用户、候选用户、候选组
