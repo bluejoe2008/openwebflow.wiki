@@ -1,5 +1,5 @@
 * [如何开始？](Home)
-* [activiti.cfg.core.xml配置](activiti.cfg.xml)
+* [activiti.cfg.core.xml配置](activiti.cfg.core.xml)
 * [activiti.cfg.mem.xml配置](activiti.mem.xml)
 * [OpenWebFlow的管理器](managers)
 * [ProcessEngineTool工具类的使用](ProcessEngineTool) 
