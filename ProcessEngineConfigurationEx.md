@@ -3,7 +3,7 @@ ProcessEngineConfigurationEx是Activiti提供的ProcessEngineConfiguration类的
 startEngineEventListeners用以定义工作流引擎启动的时候需要同时启动的其它任务，startEngineEventListeners是个List，因此可以随意增加新的任务，默认的core.xml中会定义如下任务：
 
 * LoadDummyFormTypes：加载一些无用的Form类型，用以屏蔽一些自定义Form带来的错误，它具有一个参数：
-** typeNames：需要屏蔽的Form类型名，以;分隔，如：user
+    ** typeNames：需要屏蔽的Form类型名，以;分隔，如：user
 * ReplaceMembershipManager：直接接管用户组成员关系，它的参数：
   ** customMembershipManager：指定客户程序自定义的管理器
 * ReplaceTaskAssignmentHandler：这个handler直接接管Activiti的用户权限管理，如果你想实现动态的节点权限分配，那必须要打开它。它具有如下参数：
